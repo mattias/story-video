@@ -1,0 +1,15 @@
+{
+  "style": "storybook anime illustration, soft painterly colors, warm lighting, detailed background, cinematic composition, high quality",
+  "negative": "photo, realistic, 3d render, text, letters, watermark, signature, logo, blurry, lowres, deformed hands, extra fingers, extra limbs, gore, blood, nsfw",
+  "cast": {
+    "narrator": "(a young japanese woman with shoulder-length dark brown hair:1.2) in a beige sweater",
+    "hero": "(a clean-shaven young man with brown hair and a red scarf:1.2), leather armor",
+    "cook": "(an old dwarf with a long grey beard:1.2) and an orange apron",
+    "mage": "(a girl with short black hair:1.2) in a green hooded cloak"
+  },
+  "scenes": [
+    {"id": "00", "seed": 1001, "prompt": "title image: wide shot of the story's main place, empty space at the top"},
+    {"id": "01", "seed": 1002, "prompt": "{narrator} sitting on a sofa at night, (watching a big glowing tv screen that shows a fantasy dungeon:1.3)"},
+    {"id": "02", "seed": 1003, "prompt": "{cook} stirring a big pot over a campfire in a stone dungeon, {hero} watching hungrily"}
+  ]
+}
