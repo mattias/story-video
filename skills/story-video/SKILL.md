@@ -5,7 +5,7 @@ description: Turn a short Japanese practice story into an illustrated MP4 for a 
 
 # Story video
 
-The learner is studying **Japanese** and may speak any language. They want their practice stories as a **picture story**: one image per sentence that **shows what is being said**, the narration as audio, and Japanese subtitles as a separate .srt. The video does not need to be animated. It must **hang together from start to finish**: the same characters, the same world. **Talk to the user in the language they write to you in.** Never assume anyone's pronouns.
+The learner is studying **Japanese** and may speak any language. They want their practice stories as a **picture story**: one image per sentence that **shows what is being said**, the narration as audio, and Japanese subtitles as a separate .srt. Small effects (slow zoom/pan, crossfades) are enough; it does not need real animation. It must **hang together from start to finish**: the same characters, the same world. **Talk to the user in the language they write to you in.** Never assume anyone's pronouns.
 
 SKILL = the folder this file is in. The scripts are in `SKILL\scripts\`. Run them with **PowerShell 7** (`pwsh`), never with Windows PowerShell 5, which garbles Japanese in the script text. From Bash: `pwsh -NoProfile -File "<script>" -Dir "<WORK>"`.
 
@@ -48,7 +48,7 @@ Start from `SKILL\scenes.example.json`. **One scene per cue**, with `id` "00", "
 5. `comfy.ps1 -Action stop` once the images are done (frees the GPU).
 
 ### 4. Video
-- `assemble.ps1 -Dir WORK -Out "<title>.mp4"`. Each image is shown from its cue's start until the next cue starts, at 1920×1080. There are no subtitles in the picture: the script copies `story.srt` to `<title>.srt` beside the MP4 (same base name, so players such as VLC and mpv load it automatically, or the user drags it in).
+- `assemble.ps1 -Dir WORK -Out "<title>.mp4"` (under a minute). Each image is shown from its cue's start until the next cue starts, at 1920×1080, 30 fps, with **small effects**: each image slowly zooms in, pans right, zooms out or pans left (taking turns, `-Zoom 0.10` = 10 %), and the next image crossfades in as its cue starts (`-Fade 0.5` s). `-Still` gives plain cuts with no motion. There are no subtitles in the picture: the script copies `story.srt` to `<title>.srt` beside the MP4 (same base name, so players such as VLC and mpv load it automatically, or the user drags it in).
 - Look at `WORK\check.png` (a frame from the middle): the image matches the sentence and there is no text in the picture.
 - Give the user the MP4 and the `<title>.srt`.
 
